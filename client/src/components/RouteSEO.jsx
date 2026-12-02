@@ -19,6 +19,8 @@ const normalize = (pathname) => {
 /**
  * Work out the SEO values for the current URL.
  * Returns { title, description, canonicalPath, noindex, ogType }
+ *  * Returns { title, description, canonicalPath, noindex, ogType }
+
  */
 const resolveSeo = (pathname) => {
   const path = normalize(pathname);
