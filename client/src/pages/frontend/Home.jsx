@@ -292,7 +292,7 @@ const Home = () => {
               <div className="mb-8">
                 <div className="flex items-baseline">
                   <span className="text-4xl font-extrabold text-slate-900">₹{plansConfig["salary-basic-itr"].price.toLocaleString("en-IN")}</span>
-                  <span className="text-slate-400 ml-2 font-medium text-sm">/month</span>
+                  <span className="text-slate-400 ml-2 font-medium text-sm">/filing</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-1">Up to ₹50 Lakhs income</p>
               </div>
