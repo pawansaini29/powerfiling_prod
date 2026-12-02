@@ -1,8 +1,7 @@
 {
   "salary-basic-itr": {
-    "price": 1099,
-    "type": "month",
-    "yearlyPrice": 11999
+    "price": 999,
+    "type": "filing"
   },
   "salary-premium": {
     "price": 1999,
@@ -53,16 +52,17 @@
     "type": "filing"
   },
   "gst-filing": {
-    "price": 999,
-    "type": "month"
+    "price": 1099,
+    "type": "month",
+    "yearlyPrice": 11999
   },
   "tds-filing": {
     "price": 899,
-    "type": "month"
+    "type": "filing"
   },
   "pf-esic": {
     "price": 1499,
-    "type": "month"
+    "type": "filing"
   },
   "test-production-plan": {
     "price": 1,
