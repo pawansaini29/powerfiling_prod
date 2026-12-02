@@ -61,11 +61,18 @@ export const loadPlansConfig = () => {
 
 export const resolvePlanPrice = (plan, { serviceId, billingCycle } = {}) => {
     if (billingCycle === 'yearly') {
-        const plansConfig = loadPlansConfig();
-        const configKey = planIdMapping[plan?.name] || serviceId;
-        const config = configKey ? plansConfig[configKey] : null;
-        if (config?.yearlyPrice) {
-            return config.yearlyPrice;
+        if (plan?.yearlyPrice) {
+            return plan.yearlyPrice;
+        }
+        try {
+            const plansConfig = loadPlansConfig();
+            const configKey = planIdMapping[plan?.name] || serviceId;
+            const config = configKey ? plansConfig[configKey] : null;
+            if (config?.yearlyPrice) {
+                return config.yearlyPrice;
+            }
+        } catch {
+            // In standalone server deployments (e.g., Vercel), client/plansConfig.json may not be bundled.
         }
     }
     return plan.price;
@@ -75,8 +82,12 @@ export const getConfiguredPlans = () => {
     const plansConfig = loadPlansConfig();
     return planCatalog.map((plan) => {
         const id = planIdMapping[plan.name];
-        const price = id && plansConfig[id] ? plansConfig[id].price : 0;
-        return { ...plan, price };
+        const config = id ? plansConfig[id] : null;
+        return {
+            ...plan,
+            price: config ? config.price : 0,
+            yearlyPrice: config?.yearlyPrice ?? null,
+        };
     });
 };
 
@@ -98,14 +109,23 @@ export const syncPlansWithDB = async () => {
         if (!config) continue;
 
         const existing = existingByName.get(template.name);
+        const targetYearlyPrice = config.yearlyPrice ?? null;
         if (existing) {
+            let changed = false;
             if (existing.price !== config.price) {
                 existing.price = config.price;
+                changed = true;
+            }
+            if ((existing.yearlyPrice ?? null) !== targetYearlyPrice) {
+                existing.yearlyPrice = targetYearlyPrice;
+                changed = true;
+            }
+            if (changed) {
                 await existing.save();
                 updatedCount++;
             }
         } else {
-            await Plan.create({ ...template, price: config.price });
+            await Plan.create({ ...template, price: config.price, yearlyPrice: targetYearlyPrice });
             createdCount++;
         }
     }
