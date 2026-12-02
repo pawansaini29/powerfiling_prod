@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { X, Sparkles, ArrowRight } from "lucide-react";
+import plansConfig from "../data/plansConfig.json";
+
+const formatINR = (price) => `₹${Number(price).toLocaleString("en-IN")}`;
 
 const DEFAULT_OFFERS = [
   {
@@ -8,7 +11,7 @@ const DEFAULT_OFFERS = [
     badge: "bg-blue-100 text-blue-700",
     title: "File Your ITR Online",
     desc: "Hassle-free ITR filing by experts. Salary, Capital Gains, Business & more.",
-    cta: "Start Filing — ₹999",
+    cta: `Start Filing — ${formatINR(plansConfig["salary-basic-itr"].price)}`,
     path: "/services/salary-basic-itr",
   },
   {
@@ -16,7 +19,7 @@ const DEFAULT_OFFERS = [
     badge: "bg-blue-100 text-blue-700",
     title: "GST Registration in 3 Days",
     desc: "Get your GSTIN fast. Full document support included.",
-    cta: "Register Now — ₹1,499",
+    cta: `Register Now — ${formatINR(plansConfig["gst-registration"].price)}`,
     path: "/services/gst-registration",
   },
   {
@@ -24,7 +27,7 @@ const DEFAULT_OFFERS = [
     badge: "bg-blue-100 text-blue-700",
     title: "Startup India Recognition",
     desc: "Unlock DPIIT recognition, tax exemptions & funding access for your startup.",
-    cta: "Apply Now — ₹4,999",
+    cta: `Apply Now — ${formatINR(plansConfig["startup-india-registration"].price)}`,
     path: "/services/startup-india-registration",
   },
   {
@@ -32,7 +35,7 @@ const DEFAULT_OFFERS = [
     badge: "bg-blue-100 text-blue-700",
     title: "Company Registration",
     desc: "Incorporate your Pvt Ltd company with full MCA compliance setup.",
-    cta: "Get Started — ₹6,999",
+    cta: `Get Started — ${formatINR(plansConfig["company-registration"].price)}`,
     path: "/services/company-registration",
   },
 ];

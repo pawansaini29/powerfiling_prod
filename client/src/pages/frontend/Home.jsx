@@ -257,7 +257,17 @@ const Home = () => {
                       You should file {suggestedITR}
                     </p>
                     <p className="text-blue-700 text-lg">
-                      Our plans start from just <span className="font-bold">₹499</span> for this category.
+                      Our plans start from just{" "}
+                      <span className="font-bold">
+                        ₹{(
+                          suggestedITR === "ITR-1 (Sahaj)"
+                            ? plansConfig["salary-basic-itr"].price
+                            : suggestedITR === "ITR-3 or ITR-4"
+                            ? plansConfig["business-profession"].price
+                            : Math.min(plansConfig["house-property"].price, plansConfig["salary-premium"].price)
+                        ).toLocaleString("en-IN")}
+                      </span>{" "}
+                      for this category.
                     </p>
                   </div>
                 </div>
@@ -292,7 +302,7 @@ const Home = () => {
               <div className="mb-8">
                 <div className="flex items-baseline">
                   <span className="text-4xl font-extrabold text-slate-900">₹{plansConfig["salary-basic-itr"].price.toLocaleString("en-IN")}</span>
-                  <span className="text-slate-400 ml-2 font-medium text-sm">/month</span>
+                  <span className="text-slate-400 ml-2 font-medium text-sm">/{plansConfig["salary-basic-itr"].type || "filing"}</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-1">Up to ₹50 Lakhs income</p>
               </div>
@@ -337,7 +347,7 @@ const Home = () => {
               <div className="mb-8">
                 <div className="flex items-baseline">
                   <span className="text-4xl font-extrabold text-slate-900">₹{plansConfig["salary-premium"].price.toLocaleString("en-IN")}</span>
-                  <span className="text-slate-400 ml-2 font-medium text-sm">/filing</span>
+                  <span className="text-slate-400 ml-2 font-medium text-sm">/{plansConfig["salary-premium"].type || "filing"}</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-1">Salary + investments + property</p>
               </div>
@@ -378,7 +388,7 @@ const Home = () => {
               <div className="mb-8">
                 <div className="flex items-baseline">
                   <span className="text-4xl font-extrabold text-slate-900">₹{plansConfig["capital-gain"].price.toLocaleString("en-IN")}</span>
-                  <span className="text-slate-400 ml-2 font-medium text-sm">/filing</span>
+                  <span className="text-slate-400 ml-2 font-medium text-sm">/{plansConfig["capital-gain"].type || "filing"}</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-1">LTCG, STCG & F&O</p>
               </div>
@@ -419,7 +429,7 @@ const Home = () => {
               <div className="mb-8">
                 <div className="flex items-baseline">
                   <span className="text-4xl font-extrabold text-slate-900">₹{plansConfig["nri-income"].price.toLocaleString("en-IN")}</span>
-                  <span className="text-slate-400 ml-2 font-medium text-sm">/filing</span>
+                  <span className="text-slate-400 ml-2 font-medium text-sm">/{plansConfig["nri-income"].type || "filing"}</span>
                 </div>
                 <p className="text-xs text-slate-500 mt-1">DTAA, FBAR & FEMA</p>
               </div>

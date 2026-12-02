@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import plansConfig from '../../../data/plansConfig.json';
 import { Receipt, Shield, CheckCircle, FileText } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../../frontend/Navbar';
@@ -84,7 +85,7 @@ const GSTRegistration = () => {
                 to="/login"
                 className="inline-block bg-[#2563eb] text-white px-10 py-4 rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-900/10"
               >
-                Start GST Registration - ₹1,499
+                Start GST Registration - ₹{plansConfig["gst-registration"].price.toLocaleString("en-IN")}
               </Link>
             </div>
           </div>
