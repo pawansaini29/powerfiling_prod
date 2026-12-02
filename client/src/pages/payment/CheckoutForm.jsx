@@ -11,7 +11,7 @@ const resolveCashfreeMode = () => {
     return 'sandbox';
 };
 
-export default function CheckoutForm({ serviceId, planId, planName, amount: planPrice }) {
+export default function CheckoutForm({ serviceId, planId, planName, amount: planPrice, billingCycle }) {
     const navigate = useNavigate();
     const [message, setMessage] = useState(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -50,14 +50,14 @@ export default function CheckoutForm({ serviceId, planId, planName, amount: plan
     setCouponValidating(true);
     setCouponMsg({ text: '', type: '' });
     try {
-        const { data } = await api.post('/coupons/validate', { code: codeToApply.trim(), planId });
+        const { data } = await api.post('/coupons/validate', { code: codeToApply.trim(), planId, serviceId, billingCycle });
         if (data.success) {
             setCouponCode(data.data.code);
             setCouponData(data.data);
             setCouponMsg({ text: data.message, type: 'success' });
         }
     } catch (err) {
-        setCouponMsg({ text: err.response?.data?.error || err.response.data.message, type: 'error' });
+        setCouponMsg({ text: err.response?.data?.error || err.response?.data?.message || 'Could not apply coupon.', type: 'error' });
     } finally {
         setCouponValidating(false);
     }
@@ -155,6 +155,7 @@ export default function CheckoutForm({ serviceId, planId, planName, amount: plan
             const { data: orderData } = await api.post('/payments/create-order', {
                 planId,
                 serviceId,
+                billingCycle,
                 couponCode: couponData?.code || '',
                 referralCode,
                 referralCoinsUsed: referralCoinsToUse,

@@ -108,7 +108,8 @@ const ServiceDetail = () => {
         serviceId, 
         planId: selectedPlan._id, 
         amount: activeNumericPrice || selectedPlan.price || 0, 
-        planName: service.title 
+        planName: service.title,
+        billingCycle: hasYearlyOption ? billingCycle : 'filing',
       } 
     });
   };

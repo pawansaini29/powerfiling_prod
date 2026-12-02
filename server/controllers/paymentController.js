@@ -36,6 +36,7 @@ export const createOrder = asyncHandler(async (req, res, next) => {
     const {
         planId,
         serviceId,
+        billingCycle,
         couponCode,
         referralCode,
         referralCoinsUsed = 0,
@@ -52,6 +53,8 @@ export const createOrder = asyncHandler(async (req, res, next) => {
 
     const pricing = await calculateOrderPricing({
         planId,
+        serviceId,
+        billingCycle,
         userId: req.user.id,
         couponCode,
         referralCoinsUsed,

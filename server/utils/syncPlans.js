@@ -59,6 +59,18 @@ export const loadPlansConfig = () => {
     return JSON.parse(fs.readFileSync(plansConfigPath, 'utf8'));
 };
 
+export const resolvePlanPrice = (plan, { serviceId, billingCycle } = {}) => {
+    if (billingCycle === 'yearly') {
+        const plansConfig = loadPlansConfig();
+        const configKey = planIdMapping[plan?.name] || serviceId;
+        const config = configKey ? plansConfig[configKey] : null;
+        if (config?.yearlyPrice) {
+            return config.yearlyPrice;
+        }
+    }
+    return plan.price;
+};
+
 export const getConfiguredPlans = () => {
     const plansConfig = loadPlansConfig();
     return planCatalog.map((plan) => {

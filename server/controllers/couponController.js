@@ -2,6 +2,7 @@ import asyncHandler from '../middlewares/asyncHandler.js';
 import Coupon from '../models/Coupon.js';
 import Plan from '../models/Plan.js';
 import AppError from '../utils/AppError.js';
+import { resolvePlanPrice } from '../utils/syncPlans.js';
 
 // ── Helper: compute discount for a coupon against a plan price ────────────────
 const computeDiscount = (coupon, planPrice) => {
@@ -110,7 +111,7 @@ export const generateCode = asyncHandler(async (req, res) => {
 // ── USER — VALIDATE AT CHECKOUT ────────────────────────────────────────────
 
 export const validateCoupon = asyncHandler(async (req, res, next) => {
-    const { code, planId } = req.body;
+    const { code, planId, serviceId, billingCycle } = req.body;
     if (!code) return next(new AppError('Please provide a coupon code', 400));
     if (!planId) return next(new AppError('Please provide a plan ID', 400));
 
@@ -129,8 +130,9 @@ export const validateCoupon = asyncHandler(async (req, res, next) => {
     const plan = await Plan.findById(planId);
     if (!plan) return next(new AppError('Plan not found', 400));
 
-    const actualDiscount = Math.min(computeDiscount(coupon, plan.price), plan.price - 1); // never make it free below ₹1
-    const finalPrice = plan.price - actualDiscount;
+    const effectivePrice = resolvePlanPrice(plan, { serviceId, billingCycle });
+    const actualDiscount = Math.min(computeDiscount(coupon, effectivePrice), effectivePrice - 1); // never make it free below ₹1
+    const finalPrice = effectivePrice - actualDiscount;
 
     res.status(200).json({
         success: true,
@@ -143,7 +145,7 @@ export const validateCoupon = asyncHandler(async (req, res, next) => {
             discountType: coupon.discountType,
             discountPercent: coupon.discountPercent,
             actualDiscount,
-            originalPrice: plan.price,
+            originalPrice: effectivePrice,
             finalPrice
         }
     });
